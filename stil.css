@@ -208,3 +208,4 @@ section { padding-block: var(--luft); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+@media (max-width: 34rem) { .start input::placeholder { font-size: .8em; } }

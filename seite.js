@@ -96,18 +96,4 @@
     form.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
     feld.focus({ preventScroll: true });
   });
-
-  // Ein kurzer Anstoß auf der Linie, einmal, unter fünf Sekunden.
-  if (!ruhig) {
-    var worte = ['mehr als genug', 'ein Geschenk', 'wertvoll'], w = 0, b = 0, uhr;
-    var tippe = function () {
-      if (document.activeElement === erster || erster.value) { erster.placeholder = 'wertvoll'; return; }
-      b++;
-      erster.placeholder = worte[w].slice(0, b);
-      if (b < worte[w].length) uhr = setTimeout(tippe, 55);
-      else if (w < worte.length - 1) { w++; b = 0; uhr = setTimeout(tippe, 750); }
-    };
-    erster.addEventListener('focus', function () { clearTimeout(uhr); erster.placeholder = 'wertvoll'; });
-    uhr = setTimeout(tippe, 500);
-  }
 })();
